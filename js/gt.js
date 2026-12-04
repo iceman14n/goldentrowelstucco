@@ -301,8 +301,8 @@
   }
 
   /* ---- forms: validate, then submit via endpoint if set, else the visitor's mail app ---- */
-  var FORM_ENDPOINT = "";   /* e.g. a Web3Forms / Formspree / Worker URL */
-  var FORM_ACCESS_KEY = "";
+  var FORM_ENDPOINT = "https://api.web3forms.com/submit";   /* delivers to info@goldentrowelstucco.com */
+  var FORM_ACCESS_KEY = "adfa11b2-0f93-4db4-a702-6a5f6f78891c";   /* public key, by design */
 
   $$("form[data-form]").forEach(function (form) {
     var sent = $(".sent", form.parentNode);
@@ -331,10 +331,11 @@
       };
       if (FORM_ENDPOINT) {
         var payload = {}; d.forEach(function (v, k) { payload[k] = v; });
-        payload.subject = subject; payload.page = location.href;
+        payload.subject = subject + " \u2014 goldentrowelstucco.com"; payload.page = location.href;
+        payload.from_name = "Golden Trowel website"; if (payload.email) payload.replyto = payload.email; payload.botcheck = "";
         if (FORM_ACCESS_KEY) payload.access_key = FORM_ACCESS_KEY;
         fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); done(); })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); done(); (window.dataLayer = window.dataLayer || []).push({ event: "quote_submitted", form: subject }); })
           .catch(mailto);
       } else { mailto(); }
     });
