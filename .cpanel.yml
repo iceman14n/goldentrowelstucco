@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/wi33sksf98ci/public_html
+    - /bin/cp -R 404.html index.html robots.txt sitemap.xml .htaccess favicon.png favicon-32.png apple-touch-icon.png $DEPLOYPATH/
+    - /bin/cp -R about acrylic-stucco-calgary contact-us css eifs-stucco-calgary exterior-moulding-repair exterior-painting-calgary img js parging-calgary stucco-chestermere stucco-contractors-airdrie stucco-contractors-cochrane stucco-okotoks stucco-painting-calgary stucco-repair-calgary terms video $DEPLOYPATH/
