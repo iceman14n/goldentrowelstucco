@@ -243,10 +243,10 @@ p{margin:0 0 1em}
 .clients{background:#fff;padding:44px 0 40px;border-bottom:1px solid var(--line)}
 .clients .shell{display:block}
 .clients-l{font:700 11.5px/1 var(--h);letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin:0 0 26px;text-align:center}
-.client-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;align-items:center;max-width:1100px;margin:0 auto}
-.client-row img{display:block;width:100%;max-width:200px;height:auto;aspect-ratio:9/4;object-fit:contain;margin:0 auto;opacity:.92}
-@media(max-width:860px){.client-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.client-row img{max-width:160px}}
-@media(max-width:560px){.client-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.client-row img{max-width:140px}}
+.client-row{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 40px;max-width:1100px;margin:0 auto}
+.client-row img{display:block;width:180px;max-width:38vw;height:auto;aspect-ratio:9/4;object-fit:contain;opacity:.92}
+@media(max-width:860px){.client-row{gap:22px 32px}.client-row img{width:150px}}
+@media(max-width:560px){.client-row{gap:14px 20px}.client-row img{width:140px}}
 
 /* ---------- split ---------- */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
