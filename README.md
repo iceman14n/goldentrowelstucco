@@ -10,3 +10,5 @@ Static site for Golden Trowel Stucco Ltd. (Calgary). Built by eXplode Marketing.
 - Analytics: Google Tag Manager `GTM-NSFRKFX3` on every page.
 
 Adding a blog post: a folder under `about/blog/<slug>/index.html`, a card in `about/blog/index.html`, a `<url>` in `sitemap.xml`. If you add a new top-level folder, add it to `.cpanel.yml` too.
+
+Deploys: a cron job on the server pulls this repo every 5 minutes and redeploys; no manual step needed.
