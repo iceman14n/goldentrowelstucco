@@ -104,7 +104,7 @@ p{margin:0 0 1em}
   .hdr-cta .btn,.hdr-tel{display:none}
 }
 
-.hdr{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+.hdr{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);transition:box-shadow .25s,padding .25s}
 .hdr .shell{display:flex;align-items:center;gap:18px;height:var(--hdr);transition:height .25s}
 .hdr.stuck{box-shadow:0 6px 24px rgba(11,26,46,.08)}
@@ -165,7 +165,7 @@ p{margin:0 0 1em}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .trust{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:14px 38px;justify-content:center;
   border-top:1px solid var(--line2);padding:22px var(--gut);color:rgba(255,255,255,.76);font:600 13.5px/1 var(--h)}
-.hero .trust{background:linear-gradient(to top,rgba(6,14,26,.92),rgba(6,14,26,.6));backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);color:rgba(255,255,255,.88)}
+.hero .trust{background:linear-gradient(to top,rgba(6,14,26,.94),rgba(6,14,26,.7));color:rgba(255,255,255,.88)}
 .trust span{display:flex;align-items:center;gap:9px}
 .trust svg{color:var(--gold)}
 .sec .trust,.contact-info .trust{border:1px solid var(--line);border-radius:var(--r2);color:var(--ink);justify-content:flex-start;padding:18px 22px;background:var(--sand)}
@@ -179,8 +179,9 @@ p{margin:0 0 1em}
    instead of hiding it, so the glass stays see-through and the type stays white. */
 .hero-form{position:relative;isolation:isolate;overflow:hidden;
   background:linear-gradient(152deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 44%,rgba(255,255,255,.09));
-  backdrop-filter:blur(34px) saturate(180%) brightness(.52);
-  -webkit-backdrop-filter:blur(34px) saturate(180%) brightness(.52);
+  backdrop-filter:blur(22px) brightness(.5);
+  -webkit-backdrop-filter:blur(22px) brightness(.5);
+  transform:translateZ(0);
   border:1px solid rgba(255,255,255,.22);
   box-shadow:0 34px 80px -26px rgba(2,8,18,.72),0 2px 14px rgba(2,8,18,.3),
              inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.1)}
@@ -199,8 +200,7 @@ p{margin:0 0 1em}
 .hero-form .qf-fine,.hero-form .sent p{color:rgba(255,255,255,.62)}
 .hero-form .fld label{color:rgba(255,255,255,.9)}
 .hero-form .fld input,.hero-form .fld textarea{color:#fff;
-  background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.26);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
 .hero-form .fld input::placeholder,.hero-form .fld textarea::placeholder{color:rgba(255,255,255,.52)}
 .hero-form .fld input:focus,.hero-form .fld textarea:focus{
@@ -234,12 +234,13 @@ p{margin:0 0 1em}
 .sent{display:none;text-align:center;padding:22px 8px 10px}
 .sent.show{display:flex;flex-direction:column;align-items:center}
 .sent-ico{width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#241804;margin-bottom:16px;box-shadow:0 6px 18px rgba(233,168,38,.32)}
-.sent h3{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
-.sent p{color:var(--muted);font-size:16px;margin:0 0 20px;white-space:nowrap}
-.sent .sent-call{margin:0}
-.hero-form .sent p{color:rgba(255,255,255,.72)}
-.hero-form .sent a{color:#241804}
-@media(max-width:420px){.sent p{white-space:normal}.sent h3{font-size:21px}}
+.sent h3{margin:0 0 10px;font-size:24px;letter-spacing:-.01em}
+.sent p{color:var(--muted);font-size:15.5px;line-height:1.5;margin:0}
+.sent p+p{margin-top:4px}
+.sent a{color:var(--blue);font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.hero-form .sent p{color:rgba(255,255,255,.78)}
+.hero-form .sent a{color:var(--gold)}
+@media(max-width:420px){.sent h3{font-size:21px}.sent p{font-size:15px}}
 @media(max-width:520px){.card-form{padding:22px}.qf-grid{grid-template-columns:1fr;gap:0}}
 
 /* ---------- clients ---------- */
