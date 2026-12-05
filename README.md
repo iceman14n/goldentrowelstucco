@@ -11,4 +11,4 @@ Static site for Golden Trowel Stucco Ltd. (Calgary). Built by eXplode Marketing.
 
 Adding a blog post: a folder under `about/blog/<slug>/index.html`, a card in `about/blog/index.html`, a `<url>` in `sitemap.xml`. If you add a new top-level folder, add it to `.cpanel.yml` too.
 
-Deploys: a cron job on the server pulls this repo every 5 minutes and redeploys; no manual step needed.
+Deploys: a cron job on the server pulls this repo every 5 minutes and mirrors it into public_html with rsync; no manual step needed.
