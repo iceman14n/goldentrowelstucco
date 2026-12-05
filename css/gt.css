@@ -197,7 +197,6 @@ p{margin:0 0 1em}
 .hero-form h3,.hero-form .sent h3{color:#fff}
 .hero-form .qf-sub{color:rgba(255,255,255,.74)}
 .hero-form .qf-fine,.hero-form .sent p{color:rgba(255,255,255,.62)}
-.hero-form .sent a{color:var(--gold)}
 .hero-form .fld label{color:rgba(255,255,255,.9)}
 .hero-form .fld input,.hero-form .fld textarea{color:#fff;
   background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26);
@@ -232,11 +231,15 @@ p{margin:0 0 1em}
 .fld.bad i{display:block}
 .qf-fine{font-size:12.5px;color:var(--muted);text-align:center;margin:14px 0 0}
 .hp{position:absolute;left:-9999px}
-.sent{display:none;text-align:center;padding:14px 0}
-.sent.show{display:block}
-.sent h3{margin-bottom:8px}
-.sent p{color:var(--muted);font-size:15px;margin:0}
-.sent a{color:var(--blue);font-weight:600}
+.sent{display:none;text-align:center;padding:22px 8px 10px}
+.sent.show{display:flex;flex-direction:column;align-items:center}
+.sent-ico{width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#241804;margin-bottom:16px;box-shadow:0 6px 18px rgba(233,168,38,.32)}
+.sent h3{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
+.sent p{color:var(--muted);font-size:16px;margin:0 0 20px;white-space:nowrap}
+.sent .sent-call{margin:0}
+.hero-form .sent p{color:rgba(255,255,255,.72)}
+.hero-form .sent a{color:#241804}
+@media(max-width:420px){.sent p{white-space:normal}.sent h3{font-size:21px}}
 @media(max-width:520px){.card-form{padding:22px}.qf-grid{grid-template-columns:1fr;gap:0}}
 
 /* ---------- clients ---------- */
