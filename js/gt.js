@@ -110,6 +110,10 @@
     });
   } catch (e) { if (window.console) console.warn("video init", e); }
 
+  /* ---- keep the page in frame on phones: no pinch or double-tap zoom ---- */
+  ["gesturestart", "gesturechange"].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
+  document.addEventListener("touchmove", function (e) { if (e.scale && e.scale !== 1) e.preventDefault(); }, { passive: false });
+
   /* ---- top-bar promotion: one line fades to the next. Every line is in the markup,
          so it all gets crawled; reduced motion just holds the first a lot longer. ---- */
   var promoBox = $("[data-promo]");
@@ -173,50 +177,29 @@
     range.addEventListener("input", function () { set(+range.value); });
     set(+range.value);
 
-    /* The slider only earns its keep if people realise it slides. The first time it
-       scrolls into view it demonstrates itself -- sweep to the full before, hold, sweep
-       to the full after, hold, settle back to the middle. Runs once, and any touch of
-       the control kills it mid-flight so it never fights the visitor. */
-    if (reduce || !("IntersectionObserver" in window)) return;
-    var shown = false, raf = null, dead = false;
-    var stop = function () {
-      dead = true;
-      if (raf) cancelAnimationFrame(raf);
-      cmp.classList.remove("demo");
+    /* Scroll-linked: as the card travels up the screen the handle sweeps from mostly
+       "before" to mostly "after", so the change happens without anyone dragging. The
+       first touch of the control hands it over to the visitor for good. */
+    if (reduce) return;
+    var manual = false, ticking = false;
+    var release = function () { manual = true; cmp.classList.remove("auto"); };
+    ["pointerdown", "touchstart", "keydown"].forEach(function (ev) { cmp.addEventListener(ev, release, { passive: true }); });
+    range.addEventListener("input", release);
+    var easeIO = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+    var sync = function () {
+      ticking = false;
+      if (manual) return;
+      var r = cmp.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = (vh - r.top) / (vh + r.height);          /* 0 = entering at the bottom, 1 = leaving at the top */
+      var k = Math.min(1, Math.max(0, (p - 0.18) / 0.5)); /* the sweep happens through the middle of the trip */
+      apply(Math.round(92 - 84 * easeIO(k)));
     };
-    ["pointerdown", "touchstart", "keydown", "input"].forEach(function (ev) {
-      cmp.addEventListener(ev, stop, { passive: true });
-    });
-    var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-    var leg = function (from, to, ms, done) {
-      var t0 = null;
-      var step = function (ts) {
-        if (dead) return;
-        if (t0 === null) t0 = ts;
-        var k = Math.min(1, (ts - t0) / ms);
-        apply(from + (to - from) * ease(k));
-        if (k < 1) raf = requestAnimationFrame(step); else if (done) done();
-      };
-      raf = requestAnimationFrame(step);
-    };
-    var hold = function (ms, fn) { setTimeout(function () { if (!dead) fn(); }, ms); };
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting || shown) return;
-        shown = true; io.disconnect();
-        cmp.classList.add("demo");
-        leg(50, 0, 620, function () {
-          hold(340, function () {
-            leg(0, 100, 900, function () {
-              hold(400, function () {
-                leg(100, 50, 640, function () { cmp.classList.remove("demo"); });
-              });
-            });
-          });
-        });
-      });
-    }, { threshold: 0.45 });
-    io.observe(cmp);
+    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(sync); } };
+    cmp.classList.add("auto");
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    sync();
   });
 
   /* ---- gallery filters ---- */
@@ -375,7 +358,11 @@
     var vio = new IntersectionObserver(function (es) {
       es.forEach(function (en) { var v = en.target; if (en.isIntersecting) { v.play && v.play().catch(function () {}); } else { v.pause(); } });
     }, { threshold: 0.25 });
-    vids.forEach(function (v) { if (reduce) { v.removeAttribute("autoplay"); v.pause(); } else vio.observe(v); });
+    vids.forEach(function (v) {
+      var rate = parseFloat(v.getAttribute("data-rate"));
+      if (rate) { var setRate = function () { try { v.playbackRate = rate; } catch (e) {} }; setRate(); v.addEventListener("loadedmetadata", setRate); v.addEventListener("play", setRate); }
+      if (reduce) { v.removeAttribute("autoplay"); v.pause(); } else vio.observe(v);
+    });
   }
 
 
