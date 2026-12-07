@@ -21,6 +21,7 @@ ErrorDocument 404 /404.html
   RedirectMatch 404 ^/_tools/
 
   # --- redirects from the old WordPress site ---
+  RewriteRule ^(sitemap_index|post-sitemap|page-sitemap|category-sitemap|author-sitemap)\.xml$ /sitemap.xml [R=301,L]
   RewriteRule ^privacy-policy/?$ /terms/ [R=301,L]
   RewriteRule ^about/blog/(page/)?[0-9]+/?$ /about/blog/ [R=301,L]
   RewriteRule ^about/blog/(category|tag|author)/.*$ /about/blog/ [R=301,L]
