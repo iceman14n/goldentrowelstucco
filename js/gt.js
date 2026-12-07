@@ -169,9 +169,16 @@
   $$(".cmp").forEach(function (cmp) {
     var after = $(".after", cmp), handle = $(".handle", cmp), range = $("input[type=range]", cmp);
     if (!after || !handle || !range) return;
+    var tagB = $(".tag-b", cmp), tagA = $(".tag-a", cmp);
     var set = function (v) {
       after.style.clipPath = "inset(0 0 0 " + v + "%)";
       handle.style.left = v + "%";
+      /* light the label for whichever photo is mostly on screen; neutral near the middle */
+      if (tagB && tagA) {
+        var b = v > 58, a = v < 42;
+        tagB.classList.toggle("on", b); tagB.classList.toggle("off", a);
+        tagA.classList.toggle("on", a); tagA.classList.toggle("off", b);
+      }
     };
     var apply = function (v) { range.value = v; set(v); };
     range.addEventListener("input", function () { set(+range.value); });
