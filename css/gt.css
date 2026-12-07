@@ -114,7 +114,7 @@ p{margin:0 0 1em}
 .hdr.stuck .brand img{height:40px}
 .menu{display:flex;align-items:center;gap:4px;margin-left:auto;font:600 14.5px/1 var(--h);color:var(--ink)}
 .menu>a,.drop>button{white-space:nowrap;padding:11px 12px;border-radius:10px;background:none;border:0;color:inherit;font:inherit;display:inline-flex;align-items:center;gap:5px;transition:background .18s,color .18s}
-.menu>a:hover,.drop>button:hover,.menu>a.on{background:var(--sand);color:var(--blue)}
+.menu>a:hover,.drop>button:hover,.menu>a.on,.drop>button.on{background:var(--sand);color:var(--blue)}
 .drop{position:relative}
 .panel{position:absolute;top:calc(100% + 10px);left:-10px;background:#fff;border:1px solid var(--line);border-radius:var(--r2);
   box-shadow:var(--sh2);padding:10px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s;z-index:5}
