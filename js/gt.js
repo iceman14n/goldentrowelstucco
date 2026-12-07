@@ -346,7 +346,21 @@
         payload.from_name = "Golden Trowel website"; if (payload.email) payload.replyto = payload.email; payload.botcheck = "";
         if (FORM_ACCESS_KEY) payload.access_key = FORM_ACCESS_KEY;
         fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); done(); (window.dataLayer = window.dataLayer || []).push({ event: "quote_submitted", form: subject }); })
+          .then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            done();
+            /* lead record for Google Ads enhanced conversions (read by the GTM "UPD – Lead" variable),
+               then the event the GTM form-conversion tags fire on */
+            try {
+              var ph = String(payload.phone || "").replace(/\D/g, "");
+              if (ph.length === 10) ph = "1" + ph;
+              window.sessionStorage.setItem("gt_lead", JSON.stringify({
+                email: String(payload.email || "").trim().toLowerCase(),
+                phone: ph ? "+" + ph : ""
+              }));
+            } catch (e) {}
+            (window.dataLayer = window.dataLayer || []).push({ event: "quote_submitted", form: subject });
+          })
           .catch(mailto);
       } else { mailto(); }
     });
