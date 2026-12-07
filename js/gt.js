@@ -142,7 +142,9 @@
       };
       var step = function () {
         if (videoOn) return;
-        slides[idx].classList.remove("on");
+        var prev = slides[idx];
+        prev.classList.remove("on"); prev.classList.add("leaving");   /* keep its pan running while it fades */
+        setTimeout(function () { prev.classList.remove("leaving"); }, 2000);
         idx = (idx + 1) % slides.length;
         hydrate(slides[idx]); hydrate(slides[(idx + 1) % slides.length]);
         slides[idx].classList.add("on");

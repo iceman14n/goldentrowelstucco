@@ -601,10 +601,10 @@ a.ci:hover b{color:var(--blue)}
 .hs-pic{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;will-change:opacity}
 .hs-pic.on{opacity:1}
 .hs-pic img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
-.hs-pic.on img{animation:kb1 11s ease-out both}
-.hs-pic.on:nth-child(4n+2) img{animation-name:kb2}
-.hs-pic.on:nth-child(4n+3) img{animation-name:kb3}
-.hs-pic.on:nth-child(4n+4) img{animation-name:kb4}
+.hs-pic.on img,.hs-pic.leaving img{animation:kb1 11s ease-out both}
+.hs-pic.on:nth-child(4n+2) img,.hs-pic.leaving:nth-child(4n+2) img{animation-name:kb2}
+.hs-pic.on:nth-child(4n+3) img,.hs-pic.leaving:nth-child(4n+3) img{animation-name:kb3}
+.hs-pic.on:nth-child(4n+4) img,.hs-pic.leaving:nth-child(4n+4) img{animation-name:kb4}
 @keyframes kb1{from{transform:scale(1.02) translate(0,0)}      to{transform:scale(1.13) translate(-1.6%,-1.2%)}}
 @keyframes kb2{from{transform:scale(1.13) translate(1.4%,-1%)} to{transform:scale(1.02) translate(0,0)}}
 @keyframes kb3{from{transform:scale(1.03) translate(1.2%,1%)}  to{transform:scale(1.14) translate(-1.2%,-1.4%)}}
@@ -680,11 +680,10 @@ a.ci:hover b{color:var(--blue)}
 
 /* service-page hero slideshow (Ken Burns, 3s cadence) */
 .phero-slides{position:absolute;inset:0;overflow:hidden;background:var(--ink)}
-.phero-slides .hs-pic{transition:opacity 1.4s ease}
+.phero-slides .hs-pic{transition:opacity 1.6s ease-in-out}
 .phero-slides .hs-pic img{will-change:transform;backface-visibility:hidden}
-.phero-slides .hs-pic.on img{animation-duration:7s;animation-timing-function:linear}
-.phero-slides .hs-pic.on img{animation-name:kbs1}
-.phero-slides .hs-pic.on:nth-child(even) img{animation-name:kbs2}
+.phero-slides .hs-pic.on img,.phero-slides .hs-pic.leaving img{animation-duration:7s;animation-timing-function:linear;animation-name:kbs1}
+.phero-slides .hs-pic.on:nth-child(even) img,.phero-slides .hs-pic.leaving:nth-child(even) img{animation-name:kbs2}
 @keyframes kbs1{from{transform:scale(1.02)}to{transform:scale(1.09) translate(-1%,-.6%)}}
 @keyframes kbs2{from{transform:scale(1.09) translate(.8%,-.5%)}to{transform:scale(1.02)}}
 .grid-work .tile.extra{display:none}
