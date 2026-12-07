@@ -118,10 +118,10 @@ def build(slug, p):
     s = s.replace('/img/bg/hs8-covered-patio-stucco-calgary.webp', f'/img/interior/{p["hero"]}.webp')
     slides = [p['hero']] + [f for f,_ in p['gallery'] if f != p['hero']][:5]
     pics = ''.join(
-        (f'<picture class="hs-pic on"><img src="/img/interior/{f}.webp" alt="" fetchpriority="high" width="1600" height="900"></picture>' if i == 0 else
-         f'<picture class="hs-pic"><img data-src="/img/interior/{f}.webp" alt="" loading="lazy" width="1600" height="900"></picture>')
+        (f'<picture class="hs-pic on"><img src="/img/interior/{f}.webp" alt="" fetchpriority="high" width="1672" height="941"></picture>' if i == 0 else
+         f'<picture class="hs-pic"><img data-src="/img/interior/{f}.webp" alt="" loading="lazy" width="1672" height="941"></picture>')
         for i, f in enumerate(slides))
-    s = re.sub(r'<img class="phero-img" [^>]*>', f'<div class="phero-slides" id="heroSlides" data-every="3000" aria-hidden="true">{pics}</div>', s, count=1)
+    s = re.sub(r'<img class="phero-img" [^>]*>', f'<div class="phero-slides" id="heroSlides" data-every="5000" data-eager aria-hidden="true">{pics}</div>', s, count=1)
     # schema: swap Service, FAQ, Breadcrumb
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
     g = json.loads(m.group(1))

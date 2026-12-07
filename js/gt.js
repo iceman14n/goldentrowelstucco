@@ -149,6 +149,9 @@
       };
       /* if the video never takes over, warm the next still ahead of the first fade */
       setTimeout(function () { if (!videoOn) hydrate(slides[1]); }, 2500);
+      if (slideBox.hasAttribute("data-eager")) {   /* service pages: decode every still before it is due */
+        window.addEventListener("load", function () { setTimeout(function () { slides.forEach(hydrate); }, 800); });
+      }
       var start = function () { if (!timer) timer = setInterval(step, every); };
       var stop = function () { clearInterval(timer); timer = null; };
       document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });

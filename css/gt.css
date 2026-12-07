@@ -679,7 +679,12 @@ a.ci:hover b{color:var(--blue)}
 .post-cta{margin-top:34px;padding-top:22px;border-top:1px solid #E3E8EF}
 
 /* service-page hero slideshow (Ken Burns, 3s cadence) */
-.phero-slides{position:absolute;inset:0;overflow:hidden}
-.phero-slides .hs-pic{transition-duration:1s}
-.phero-slides .hs-pic.on img{animation-duration:4.6s}
+.phero-slides{position:absolute;inset:0;overflow:hidden;background:var(--ink)}
+.phero-slides .hs-pic{transition:opacity 1.4s ease}
+.phero-slides .hs-pic img{will-change:transform;backface-visibility:hidden}
+.phero-slides .hs-pic.on img{animation-duration:7s;animation-timing-function:linear}
+.phero-slides .hs-pic.on img{animation-name:kbs1}
+.phero-slides .hs-pic.on:nth-child(even) img{animation-name:kbs2}
+@keyframes kbs1{from{transform:scale(1.02)}to{transform:scale(1.09) translate(-1%,-.6%)}}
+@keyframes kbs2{from{transform:scale(1.09) translate(.8%,-.5%)}to{transform:scale(1.02)}}
 .grid-work .tile.extra{display:none}
