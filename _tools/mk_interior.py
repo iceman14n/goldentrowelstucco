@@ -37,7 +37,7 @@ PAGES = {
          ('Kitchen cabinet painting','Doors and drawers removed and sprayed off-site, boxes finished in place, hardware refitted — a new kitchen for a fraction of a re-face.'),
          ('Feature walls and colour help','One accent wall or the whole floor. Not sure on colour? We bring samples and paint test patches before you commit.')],
   gal_eye='Colour ideas', gal_h='Finishes we paint, room by room.',
-  gal_note='Illustrative colour and finish concepts to help you picture a room. Photos of our completed exterior work are in the gallery.',
+  gal_note='Colour and finish concepts shown for inspiration.',
   gallery=[('calgary-residential-interior-painting-sage-green-living-room','Sage-green living room with crisp white trim and fireplace'),
            ('calgary-kitchen-cabinet-painting-deep-navy-blue-shaker','Deep navy painted shaker kitchen cabinets with brass hardware'),
            ('calgary-primary-bedroom-dusty-blue-wall-painting','Primary bedroom in dusty blue with white crown moulding'),
@@ -45,7 +45,9 @@ PAGES = {
            ('calgary-interior-painting-olive-green-home-office-built-ins','Olive-green home office with painted built-ins'),
            ('calgary-bathroom-painting-warm-taupe-walls-vanity','Warm taupe bathroom walls with a painted greige vanity'),
            ('calgary-bedroom-wall-painting-muted-slate-blue-interior','Bedroom in muted slate blue with a white ceiling'),
-           ('calgary-navy-painted-kitchen-cabinets-marble-countertops','Navy painted kitchen island and cabinets with marble counters')],
+           ('calgary-navy-painted-kitchen-cabinets-marble-countertops','Navy painted kitchen island and cabinets with marble counters'),
+           ('calgary-sage-green-living-room-painted-walls-fireplace','Sunlit living room with sage-green walls and white fireplace surround'),
+           ('calgary-terracotta-foyer-feature-wall-interior-painting','Entryway with a rich terracotta accent wall and wood console')],
   faq_h='Interior painting questions, answered.',
   faqs=[('How long does it take to paint a room?','A standard bedroom with walls and ceiling is usually one day including prep and two coats. A full main floor with trim is typically three to five days. We give you a schedule with the quote and stick to it.'),
         ('Do I need to move everything out?','No. We move and cover furniture, protect floors and fixtures, and put things back when we finish. Clearing small items and valuables off shelves and dressers is all we ask.'),
@@ -76,7 +78,7 @@ PAGES = {
          ('Restaurants and hospitality','Durable, washable coatings for dining rooms and corridors, scheduled overnight so you never close for paint.'),
          ('Multi-family and property management','Hallways, stairwells, suite turnovers and amenity rooms, with one point of contact and clear reporting for strata and owners.')],
   gal_eye='Spaces we paint', gal_h='From clinic receptions to boardrooms.',
-  gal_note='Illustrative finish concepts for the kinds of spaces we paint. Photos of our completed exterior work are in the gallery.',
+  gal_note='Finish concepts shown for inspiration, for the kinds of spaces we paint.',
   gallery=[('calgary-commercial-office-reception-painting-warm-greige-walls','Office lobby in warm greige with fresh white trim'),
            ('calgary-commercial-interior-painting-sage-green-medical-reception','Clinic reception and waiting area in sage green'),
            ('calgary-commercial-boardroom-painting-deep-teal-feature-wall','Boardroom with a deep teal feature wall'),
@@ -84,7 +86,9 @@ PAGES = {
            ('calgary-retail-store-interior-painting-dusty-blue-boutique','Boutique retail space in dusty blue with white trim'),
            ('calgary-office-interior-painting-navy-blue-accent-wall','Open office with a matte navy feature wall'),
            ('calgary-salon-interior-painting-dusty-rose-walls-cabinets','Hair salon in dusty rose with painted cabinetry'),
-           ('calgary-commercial-interior-painting-charcoal-hotel-hallway','Hotel corridor in charcoal grey with white trim')],
+           ('calgary-commercial-interior-painting-charcoal-hotel-hallway','Hotel corridor in charcoal grey with white trim'),
+           ('calgary-beauty-salon-interior-painting-rose-styling-stations','Salon styling stations with painted cabinetry in muted pink'),
+           ('calgary-hair-salon-interior-painting-blush-pink-vanities','Hair salon in blush pink with painted vanity cabinets')],
   faq_h='Commercial painting questions, answered.',
   faqs=[('Can you work after hours or on weekends?','Yes, and most commercial jobs are done that way. We quote evening, overnight and weekend work as standard and phase larger floors so no area is out of use for long.'),
         ('What do you need from us before you start?','Access, a colour decision, and any building rules on hours, elevators and loading. We supply insurance and WCB certificates, a schedule and a single site lead you can call.'),
@@ -112,6 +116,12 @@ def build(slug, p):
     s = s.replace('Exterior painting in Calgary — washed, masked, primed where needed and finished properly. Stucco, trim and siding, by the crew that does the stucco work too.', p['desc'])
     s = s.replace(f'{BASE}/exterior-painting-calgary/', url)
     s = s.replace('/img/bg/hs8-covered-patio-stucco-calgary.webp', f'/img/interior/{p["hero"]}.webp')
+    slides = [p['hero']] + [f for f,_ in p['gallery'] if f != p['hero']][:5]
+    pics = ''.join(
+        (f'<picture class="hs-pic on"><img src="/img/interior/{f}.webp" alt="" fetchpriority="high" width="1600" height="900"></picture>' if i == 0 else
+         f'<picture class="hs-pic"><img data-src="/img/interior/{f}.webp" alt="" loading="lazy" width="1600" height="900"></picture>')
+        for i, f in enumerate(slides))
+    s = re.sub(r'<img class="phero-img" [^>]*>', f'<div class="phero-slides" id="heroSlides" data-every="3000" aria-hidden="true">{pics}</div>', s, count=1)
     # schema: swap Service, FAQ, Breadcrumb
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
     g = json.loads(m.group(1))
@@ -144,13 +154,13 @@ def build(slug, p):
                f'<span class="eyebrow">What\'s in the scope</span><h2>{esc(p["scope_h"])}</h2></div></div><div class="rb-grid">{scope}</div></div></section>', s, count=1, flags=re.S)
     # gallery -> concept grid
     tiles = ''.join(
-        f'<a class="tile" href="/img/interior/{f}.webp" data-cap="{esc(c)}"><img src="/img/interior/t/{f}.webp" '
+        f'<a class="tile{" extra" if i >= 8 else ""}" href="/img/interior/{f}.webp" data-cap="{esc(c)}"><img src="/img/interior/t/{f}.webp" '
         f'srcset="/img/interior/t/{f}.webp 720w, /img/interior/{f}.webp 1600w" sizes="(max-width:700px) 50vw, 25vw" '
         f'alt="{esc(c)} — interior painting, Calgary" loading="lazy" decoding="async" width="720" height="540"><span class="tile-cap">{esc(c)}</span></a>'
-        for f,c in p['gallery'])
+        for i,(f,c) in enumerate(p['gallery']))
     s = re.sub(r'<section class="sec"><div class="shell">\s*<div class="sec-head"><div><span class="eyebrow">Recent work</span>.*?</section>',
                f'<section class="sec"><div class="shell">\n  <div class="sec-head"><div><span class="eyebrow">{p["gal_eye"]}</span><h2>{esc(p["gal_h"])}</h2></div>\n'
-               f'  <a href="/about/gallery/" class="btn btn-dark">See our completed work</a></div>\n'
+               f'  <button type="button" class="btn btn-dark" data-showcase>View all {len(p["gallery"])} finishes</button></div>\n'
                f'  <div class="grid-work" data-gallery>{tiles}</div>\n  <p class="qf-fine" style="margin-top:14px">{esc(p["gal_note"])}</p>\n</div></section>', s, count=1, flags=re.S)
     # faqs
     faqs = ''.join(f'<details class="faq"><summary>{esc(q)}<i aria-hidden="true"></i></summary><div class="faq-a"><p>{esc(a)}</p></div></details>' for q,a in p['faqs'])

@@ -133,7 +133,7 @@
     if (slides.length > 1) {
       /* Reduced motion keeps the pan-and-zoom off (the CSS handles that) but the
          stills still cross-fade, slowly -- otherwise the hero is one frozen frame. */
-      var idx = 0, timer = null, every = reduce ? 14000 : 9000;
+      var idx = 0, timer = null, every = reduce ? 14000 : (parseInt(slideBox.getAttribute("data-every"), 10) || 9000);
       var hydrate = function (pic) {   /* stills 2..n ship with data-src so they don't load behind the video */
         if (!pic || pic.getAttribute("data-live")) return;
         $$("source[data-srcset]", pic).forEach(function (so) { so.setAttribute("srcset", so.getAttribute("data-srcset")); });
@@ -270,6 +270,12 @@
       box.classList.remove("open"); document.body.style.overflow = ""; img.removeAttribute("src");
       if (opener) opener.focus();
     };
+    $$("[data-showcase]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var set = sets[0], first = $$(".tile", set).filter(function (x) { return !x.hidden; })[0];
+        if (first) openAt(set, first);
+      });
+    });
     sets.forEach(function (set) {
       $$(".tile", set).forEach(function (a) {
         a.addEventListener("click", function (e) {
